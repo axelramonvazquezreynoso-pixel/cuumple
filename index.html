@@ -168,7 +168,7 @@
                     Sorpresa especial ✨
                 </span>
                 <h1 class="font-serif-accent text-2xl sm:text-3xl font-bold text-[#4c1d95]">
-                    Ingresa código para desbloquear
+                    Ingresa el código para desbloquear
                 </h1>
             </div>
 
@@ -246,32 +246,10 @@
                     <source src="video.mp4" type="video/mp4">
                     Tu navegador no soporta la reproducción de video HTML5.
                 </video>
-
-                <!-- Aviso de respaldo si video.mp4 no está en la carpeta -->
-                <div id="videoFallback" class="hidden absolute inset-0 bg-gradient-to-br from-purple-100 to-fuchsia-100 flex flex-col items-center justify-center text-center p-6 space-y-4">
-                    <div class="text-4xl">🎬</div>
-                    <div class="space-y-1">
-                        <p class="font-bold text-[#4c1d95] text-base sm:text-lg">
-                            Aún no se encuentra <code class="bg-white/80 px-2 py-0.5 rounded-lg text-purple-700">video.mp4</code>
-                        </p>
-                        <p class="text-xs sm:text-sm text-purple-700/85 max-w-sm">
-                            Renombra tu video a <b>video.mp4</b> y ponlo junto a este archivo al subirlo a Netlify. Mientras tanto, puedes probarlo seleccionándolo desde tu dispositivo:
-                        </p>
-                    </div>
-                    <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold shadow-md transition-all">
-                        <span>📂 Seleccionar video local</span>
-                        <input id="localVideoInput" type="file" accept="video/*" class="hidden">
-                    </label>
-                </div>
             </div>
 
-            <!-- Botones inferiores: seleccionar otro video / saltar al final -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 px-1">
-                <label class="cursor-pointer text-xs sm:text-sm font-semibold text-purple-700 hover:text-purple-900 underline decoration-purple-300 underline-offset-4 transition-colors">
-                    Seleccionar video local
-                    <input id="localVideoAltInput" type="file" accept="video/*" class="hidden">
-                </label>
-
+            <!-- Botón discreto para continuar si ya lo vio -->
+            <div class="flex items-center justify-end pt-1 px-1">
                 <button
                     id="skipVideoBtn"
                     type="button"
@@ -431,7 +409,7 @@
                 <!-- Imagen del collar debajo -->
                 <img
                     id="giftNecklaceImg"
-                    src="image_6599f7.png"
+                    src="collar.png"
                     alt="Collar de corazones plateados"
                     onerror="this.src='https://placehold.co/400x400/ffffff/7e22ce?text=Collar+de+Corazones+%F0%9F%92%9C'"
                     class="w-full h-full object-contain bg-white p-3 pointer-events-none"
@@ -441,14 +419,6 @@
                     id="scratchCanvas"
                     class="absolute inset-0 w-full h-full cursor-crosshair touch-none transition-opacity duration-700"
                 ></canvas>
-            </div>
-
-            <!-- Botón discreto para cargar foto local si no se ve -->
-            <div>
-                <label class="cursor-pointer text-[11px] sm:text-xs font-medium text-purple-600/80 hover:text-purple-900 underline decoration-purple-300 underline-offset-2 transition-colors">
-                    Cargar foto del collar si no se ve
-                    <input id="localGiftImgInput" type="file" accept="image/*" class="hidden">
-                </label>
             </div>
 
             <!-- Controles pequeños del Rasca y Gana -->
@@ -586,33 +556,8 @@
          * =========================================================
          */
         const birthdayVideo = document.getElementById('birthdayVideo');
-        const videoFallback = document.getElementById('videoFallback');
-        const localVideoInput = document.getElementById('localVideoInput');
-        const localVideoAltInput = document.getElementById('localVideoAltInput');
         const skipVideoBtn = document.getElementById('skipVideoBtn');
         const backToVideoBtn = document.getElementById('backToVideoBtn');
-
-        // Detectar si video.mp4 no existe para mostrar el aviso de respaldo
-        const videoSource = birthdayVideo.querySelector('source');
-        videoSource.addEventListener('error', () => {
-            videoFallback.classList.remove('hidden');
-        });
-        birthdayVideo.addEventListener('error', () => {
-            videoFallback.classList.remove('hidden');
-        });
-
-        // Permitir cargar un video local desde el dispositivo para probar
-        function handleLocalVideo(file) {
-            if (!file) return;
-            const url = URL.createObjectURL(file);
-            birthdayVideo.src = url;
-            videoFallback.classList.add('hidden');
-            birthdayVideo.load();
-            birthdayVideo.play().catch(() => {});
-        }
-
-        localVideoInput.addEventListener('change', (e) => handleLocalVideo(e.target.files[0]));
-        localVideoAltInput.addEventListener('change', (e) => handleLocalVideo(e.target.files[0]));
 
         // Ir a las 2 opciones cuando termine el video
         function goToOptions() {
@@ -684,8 +629,6 @@
         const scratchCtx = scratchCanvas.getContext('2d');
         const resetScratchBtn = document.getElementById('resetScratchBtn');
         const revealScratchBtn = document.getElementById('revealScratchBtn');
-        const localGiftImgInput = document.getElementById('localGiftImgInput');
-        const giftNecklaceImg = document.getElementById('giftNecklaceImg');
 
         let isScratching = false;
         let isGiftRevealed = false;
@@ -807,13 +750,6 @@
         // Botones del rasca y gana
         resetScratchBtn.addEventListener('click', () => initScratchCard(true));
         revealScratchBtn.addEventListener('click', revealEntireGift);
-
-        // Cargar imagen local del collar si se desea
-        localGiftImgInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (!file) return;
-            giftNecklaceImg.src = URL.createObjectURL(file);
-        });
 
         /**
          * =========================================================

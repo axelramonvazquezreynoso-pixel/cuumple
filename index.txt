@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños 💜 26/12</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js para efectos de sonido suaves al desbloquear y abrir -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Quicksand (limpia y tierna) y Dancing Script / Playfair Display (acentos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configuración de fuentes y paleta lila claro */
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #d8b4fe 100%);
+            color: #4c1d95;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-serif-accent {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Efecto glassmorphism blanco suave sobre lila */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 20px 50px rgba(107, 33, 168, 0.14), 0 4px 15px rgba(255, 255, 255, 0.6) inset;
+        }
+
+        .glass-btn-option {
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 12px 30px rgba(107, 33, 168, 0.12);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-btn-option:hover {
+            transform: translateY(-6px) scale(1.02);
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 20px 40px rgba(107, 33, 168, 0.2);
+            border-color: #c084fc;
+        }
+
+        /* Transiciones de pantallas */
+        .screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96) translateY(16px);
+            filter: blur(6px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 10;
+            overflow-y: auto;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1) translateY(0);
+            filter: blur(0);
+        }
+
+        /* Animación de sacudida para código incorrecto */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+
+        .animate-shake {
+            animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Flotación suave */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        /* Modales animados */
+        .modal-backdrop {
+            background: rgba(76, 29, 149, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+
+        .modal-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            transform: scale(0.9) translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .modal-backdrop.open .modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        /* Papel de carta rayado sutil */
+        .letter-paper {
+            background-color: #faf5ff;
+            background-image: linear-gradient(to bottom, transparent 96%, rgba(192, 132, 252, 0.22) 96%);
+            background-size: 100% 2rem;
+            line-height: 2rem;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- Canvas de fondo: destellos, corazones, pétalos lilas y confeti -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Orbes decorativos suaves en las esquinas -->
+    <div class="fixed top-[-8%] left-[-8%] w-[45vw] h-[45vw] rounded-full bg-white/40 blur-[90px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-10%] right-[-8%] w-[50vw] h-[50vw] rounded-full bg-purple-300/35 blur-[100px] pointer-events-none z-0"></div>
+
+    <!-- =========================================================
+         PANTALLA 1: PANTALLA DE BLOQUEO (CÓDIGO 26/12)
+    ========================================================== -->
+    <section id="lockScreen" class="screen active">
+        <div id="lockCard" class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-10 text-center space-y-6">
+            <!-- Icono de candado tierno -->
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-purple-200 to-fuchsia-200 flex items-center justify-center shadow-inner animate-float border border-white">
+                <svg class="w-8 h-8 text-purple-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <span class="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-purple-700/80">
+                    Sorpresa especial ✨
+                </span>
+                <h1 class="font-serif-accent text-2xl sm:text-3xl font-bold text-[#4c1d95]">
+                    Ingresa código para desbloquear
+                </h1>
+            </div>
+
+            <!-- Formulario del código -->
+            <form id="unlockForm" class="space-y-4">
+                <div class="relative">
+                    <input
+                        id="codeInput"
+                        type="text"
+                        inputmode="numeric"
+                        placeholder="DD/MM"
+                        maxlength="7"
+                        autocomplete="off"
+                        class="w-full text-center text-2xl sm:text-3xl font-bold tracking-[0.25em] text-[#4c1d95] placeholder:text-purple-400/70 bg-white/80 border-2 border-purple-200 focus:border-purple-500 focus:outline-none focus:ring-4 focus:ring-purple-300/40 rounded-2xl py-3.5 px-4 transition-all"
+                    />
+                </div>
+
+                <!-- Mensaje de error (oculto por defecto) -->
+                <p id="errorMsg" class="text-sm font-semibold text-fuchsia-700 h-5 opacity-0 transition-opacity duration-300">
+                    Código incorrecto, intenta de nuevo 💜
+                </p>
+
+                <button
+                    type="submit"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-purple-600 via-fuchsia-500 to-purple-500 hover:from-purple-500 hover:to-fuchsia-400 text-white font-bold text-base sm:text-lg shadow-lg shadow-purple-400/40 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 cursor-pointer"
+                >
+                    Desbloquear
+                </button>
+            </form>
+
+            <!-- Pista desplegable opcional -->
+            <div class="pt-1">
+                <button id="hintToggle" type="button" class="text-xs sm:text-sm font-medium text-purple-700/80 hover:text-purple-900 underline decoration-purple-300 underline-offset-4 transition-colors cursor-pointer">
+                    ¿Necesitas una pista?
+                </button>
+                <p id="hintText" class="hidden mt-2 text-xs sm:text-sm text-purple-800 bg-white/60 rounded-xl py-2 px-3 border border-purple-100">
+                    Pista: tu cumple 💖
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: REPRODUCTOR DE VIDEO
+         INSTRUCCIÓN PARA AXEL:
+         Coloca tu video en la misma carpeta que este index.html
+         con el nombre: video.mp4
+    ========================================================== -->
+    <section id="videoScreen" class="screen">
+        <div class="w-full max-w-3xl glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between px-1">
+                <div>
+                    <h2 class="font-script text-3xl sm:text-4xl text-[#4c1d95] leading-none">
+                        Para mi niña 💜
+                    </h2>
+                    <p class="text-xs sm:text-sm text-purple-700/80 mt-1">
+                        Cuando termine el video aparecerá tu sorpresa...
+                    </p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold border border-purple-200">
+                    26/12
+                </span>
+            </div>
+
+            <!-- Contenedor del Video -->
+            <div class="relative w-full aspect-video bg-purple-950/90 rounded-2xl overflow-hidden shadow-inner border border-white/60 flex items-center justify-center">
+                <!-- Reproductor HTML5 apuntando a video.mp4 -->
+                <video
+                    id="birthdayVideo"
+                    class="w-full h-full object-contain"
+                    controls
+                    playsinline
+                    preload="metadata"
+                >
+                    <source src="video.mp4" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video HTML5.
+                </video>
+
+                <!-- Aviso de respaldo si video.mp4 no está en la carpeta -->
+                <div id="videoFallback" class="hidden absolute inset-0 bg-gradient-to-br from-purple-100 to-fuchsia-100 flex flex-col items-center justify-center text-center p-6 space-y-4">
+                    <div class="text-4xl">🎬</div>
+                    <div class="space-y-1">
+                        <p class="font-bold text-[#4c1d95] text-base sm:text-lg">
+                            Aún no se encuentra <code class="bg-white/80 px-2 py-0.5 rounded-lg text-purple-700">video.mp4</code>
+                        </p>
+                        <p class="text-xs sm:text-sm text-purple-700/85 max-w-sm">
+                            Renombra tu video a <b>video.mp4</b> y ponlo junto a este archivo al subirlo a Netlify. Mientras tanto, puedes probarlo seleccionándolo desde tu dispositivo:
+                        </p>
+                    </div>
+                    <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold shadow-md transition-all">
+                        <span>📂 Seleccionar video local</span>
+                        <input id="localVideoInput" type="file" accept="video/*" class="hidden">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Botones inferiores: seleccionar otro video / saltar al final -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 px-1">
+                <label class="cursor-pointer text-xs sm:text-sm font-semibold text-purple-700 hover:text-purple-900 underline decoration-purple-300 underline-offset-4 transition-colors">
+                    Seleccionar video local
+                    <input id="localVideoAltInput" type="file" accept="video/*" class="hidden">
+                </label>
+
+                <button
+                    id="skipVideoBtn"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/80 hover:bg-white text-[#4c1d95] font-bold text-sm border border-purple-200 shadow-sm transition-all transform hover:scale-[1.03] active:scale-95 cursor-pointer"
+                >
+                    <span>Continuar</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: LAS 2 OPCIONES (CARTA / TU REGALO)
+    ========================================================== -->
+    <section id="optionsScreen" class="screen">
+        <div class="w-full max-w-2xl text-center space-y-8">
+            <div class="space-y-3">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white/70 border border-white text-purple-700 text-xs sm:text-sm font-bold uppercase tracking-widest shadow-sm">
+                    26 de Diciembre • Especial
+                </span>
+                <h2 class="font-script text-5xl sm:text-6xl font-bold text-[#4c1d95] drop-shadow-sm">
+                    ¡Feliz cumpleaños! ✨
+                </h2>
+                <p class="text-base sm:text-lg font-medium text-[#6b21a8]">
+                    Elige qué quieres ver primero:
+                </p>
+            </div>
+
+            <!-- Tarjetas de las 2 opciones -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 px-2">
+                <!-- Opción 1: Carta -->
+                <button
+                    id="openLetterBtn"
+                    type="button"
+                    class="glass-btn-option group rounded-3xl p-8 flex flex-col items-center justify-center gap-4 text-center cursor-pointer"
+                >
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300 border border-white">
+                        <!-- Icono de Carta -->
+                        <svg class="w-10 h-10 text-purple-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="block font-serif-accent text-2xl font-bold text-[#4c1d95]">
+                            Carta
+                        </span>
+                        <span class="block text-sm text-purple-700/80 font-medium">
+                            Unas palabras para ti 💌
+                        </span>
+                    </div>
+                </button>
+
+                <!-- Opción 2: Tu regalo -->
+                <button
+                    id="openGiftBtn"
+                    type="button"
+                    class="glass-btn-option group rounded-3xl p-8 flex flex-col items-center justify-center gap-4 text-center cursor-pointer"
+                >
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-fuchsia-200 to-purple-200 flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform duration-300 border border-white">
+                        <!-- Icono de Regalo -->
+                        <svg class="w-10 h-10 text-purple-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                        </svg>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="block font-serif-accent text-2xl font-bold text-[#4c1d95]">
+                            Tu regalo
+                        </span>
+                        <span class="block text-sm text-purple-700/80 font-medium">
+                            Ábrelo cuando quieras 🎁
+                        </span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Botón sutil para volver a ver el video -->
+            <div>
+                <button
+                    id="backToVideoBtn"
+                    type="button"
+                    class="text-sm font-semibold text-purple-700/80 hover:text-purple-900 underline decoration-purple-300 underline-offset-4 transition-colors cursor-pointer"
+                >
+                    ↻ Volver a ver el video
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MODAL 1: CARTA DE CUMPLEAÑOS
+         INSTRUCCIÓN PARA AXEL:
+         Aquí abajo puedes editar el texto de la carta fácilmente.
+    ========================================================== -->
+    <div id="letterModal" class="modal-backdrop fixed inset-0 z-30 flex items-center justify-center p-4">
+        <div class="modal-content w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-white">
+            <!-- Encabezado de la carta -->
+            <div class="bg-gradient-to-r from-purple-200 via-fuchsia-100 to-purple-200 px-6 py-4 flex items-center justify-between border-b border-purple-200/60">
+                <span class="font-script text-3xl text-[#4c1d95]">Para ti 💜</span>
+                <button class="close-modal p-2 rounded-full hover:bg-white/60 text-purple-800 transition-colors cursor-pointer" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Cuerpo de la carta (estilo papel lila rayado) -->
+            <div class="letter-paper p-6 sm:p-8 text-[#4c1d95] text-base sm:text-lg max-h-[65vh] overflow-y-auto">
+                <!-- EDITA ESTE MENSAJE -->
+                <p class="font-bold text-lg sm:text-xl mb-4">FELIZ CUMPLEAÑOS MI NIÑAAAAAAA.</p>
+                <p class="mb-4">
+                    ola amool, felices 17 añotes ya estas viejota JAJAKSJSK, qro q sepas q eres increiblemente especial para mi. Gracias por cada risa y momentos tan bonitos que pasamos dia a dia.
+                </p>
+                <p class="mb-4">
+                    En este dia tan especial quiero q sepas q en tan poco tiempo que hemos estado juntos t hiciste una persona indispensable en mi vida que te amo demasiado y nunca olvides eso amor, qro q sepas q yo siempre pero siempre estare para ti para lo que necesites yo se q hemos tenido discusiones y se q se vienen mas , pero solo pido q las arreglemos como hasta ahorita lo hemos hecho xq yo qro estar a tu lado lo que dios me preste de vida...
+                </p>
+                <p class="mb-4">
+                    T amo y t amo y t amo, mi amor x ti es mucho mas grande q no existen palabras para poderte describirlo, espero q sea un nuevo año de tu vida de muchas cosas menas, y que todo lo q t propongas lo logres amor
+                </p>
+                <!-- FIN DEL MENSAJE EDITABLE -->
+            </div>
+
+            <!-- Pie del modal -->
+            <div class="bg-white/90 px-6 py-4 flex justify-center border-t border-purple-100">
+                <button class="close-modal px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                    ← Volver a las opciones
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: TU REGALO (RASCA Y GANA INTERACTIVO)
+    ========================================================== -->
+    <div id="giftModal" class="modal-backdrop fixed inset-0 z-30 flex items-center justify-center p-4">
+        <div class="modal-content w-full max-w-md glass-card bg-white/95 rounded-3xl p-5 sm:p-7 text-center space-y-4 shadow-2xl border-2 border-white max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-xs font-bold uppercase tracking-widest">
+                    Tu regalo • 26/12
+                </span>
+                <button class="close-modal p-1.5 rounded-full hover:bg-purple-100 text-purple-800 transition-colors cursor-pointer" aria-label="Cerrar">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mensaje exacto pedido -->
+            <p class="text-sm sm:text-base font-medium text-[#4c1d95] leading-relaxed px-1">
+                amool ps vez q se atraso mi regalito que te tenia pero si qres ver q esh rasca la siguiente imagen amor y shi no q sea sorpresa ti amoooooo
+            </p>
+
+            <!-- Contenedor del Rasca y Gana -->
+            <div class="relative w-full max-w-[320px] aspect-square mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-purple-200 bg-white select-none">
+                <!-- Imagen del collar debajo -->
+                <img
+                    id="giftNecklaceImg"
+                    src="image_6599f7.png"
+                    alt="Collar de corazones plateados"
+                    onerror="this.src='https://placehold.co/400x400/ffffff/7e22ce?text=Collar+de+Corazones+%F0%9F%92%9C'"
+                    class="w-full h-full object-contain bg-white p-3 pointer-events-none"
+                />
+                <!-- Capa superior raspable (Canvas) -->
+                <canvas
+                    id="scratchCanvas"
+                    class="absolute inset-0 w-full h-full cursor-crosshair touch-none transition-opacity duration-700"
+                ></canvas>
+            </div>
+
+            <!-- Botón discreto para cargar foto local si no se ve -->
+            <div>
+                <label class="cursor-pointer text-[11px] sm:text-xs font-medium text-purple-600/80 hover:text-purple-900 underline decoration-purple-300 underline-offset-2 transition-colors">
+                    Cargar foto del collar si no se ve
+                    <input id="localGiftImgInput" type="file" accept="image/*" class="hidden">
+                </label>
+            </div>
+
+            <!-- Controles pequeños del Rasca y Gana -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button
+                    id="resetScratchBtn"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs transition-all cursor-pointer"
+                >
+                    Reiniciar (dejar sorpresa)
+                </button>
+                <button
+                    id="revealScratchBtn"
+                    type="button"
+                    class="px-3.5 py-2 rounded-xl bg-fuchsia-100 hover:bg-fuchsia-200 text-purple-900 font-bold text-xs transition-all cursor-pointer"
+                >
+                    Revelar todo
+                </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
+                <button
+                    id="moreConfettiBtn"
+                    type="button"
+                    class="px-5 py-2.5 rounded-xl bg-purple-100/80 hover:bg-purple-200 text-purple-900 font-bold text-sm transition-all cursor-pointer"
+                >
+                    🎉 Más confeti
+                </button>
+                <button
+                    class="close-modal px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm shadow-md transition-all cursor-pointer"
+                >
+                    ← Volver a las opciones
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * =========================================================
+         * LÓGICA DEL AUDIO (Tone.js)
+         * =========================================================
+         */
+        let synth = null;
+        let audioStarted = false;
+
+        async function playChime(notes = ['C5', 'E5', 'G5', 'B5']) {
+            try {
+                if (!audioStarted) {
+                    await Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'sine' },
+                        envelope: { attack: 0.04, decay: 0.3, sustain: 0.2, release: 1.4 },
+                        volume: -15
+                    }).toDestination();
+                    audioStarted = true;
+                }
+                synth.triggerAttackRelease(notes, '4n');
+            } catch (e) {
+                // Silenciar si el navegador bloquea el audio
+            }
+        }
+
+        /**
+         * =========================================================
+         * SISTEMA DE PANTALLAS
+         * =========================================================
+         */
+        const lockScreen = document.getElementById('lockScreen');
+        const videoScreen = document.getElementById('videoScreen');
+        const optionsScreen = document.getElementById('optionsScreen');
+
+        function showScreen(targetScreen) {
+            [lockScreen, videoScreen, optionsScreen].forEach(s => s.classList.remove('active'));
+            targetScreen.classList.add('active');
+        }
+
+        /**
+         * =========================================================
+         * PANTALLA 1: VALIDACIÓN DE CÓDIGO (26/12)
+         * =========================================================
+         */
+        const unlockForm = document.getElementById('unlockForm');
+        const codeInput = document.getElementById('codeInput');
+        const lockCard = document.getElementById('lockCard');
+        const errorMsg = document.getElementById('errorMsg');
+        const hintToggle = document.getElementById('hintToggle');
+        const hintText = document.getElementById('hintText');
+
+        // Auto-formato sutil DD/MM mientras escribe números
+        codeInput.addEventListener('input', (e) => {
+            errorMsg.classList.add('opacity-0');
+            let val = e.target.value.replace(/[^0-9/]/g, '');
+            if (val.length === 2 && !val.includes('/') && e.inputType !== 'deleteContentBackward') {
+                val = val + '/';
+            }
+            e.target.value = val;
+        });
+
+        hintToggle.addEventListener('click', () => {
+            hintText.classList.toggle('hidden');
+        });
+
+        unlockForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const raw = codeInput.value.replace(/\s+/g, '');
+            const validCodes = ['26/12', '2612'];
+
+            if (validCodes.includes(raw)) {
+                // Código correcto
+                errorMsg.classList.add('opacity-0');
+                playChime(['E5', 'G#5', 'B5', 'E6']);
+                spawnConfettiBurst(95);
+                spawnHeartBurst(window.innerWidth / 2, window.innerHeight / 2, 32);
+
+                setTimeout(() => {
+                    showScreen(videoScreen);
+                    // Intentar reproducir automáticamente si el archivo existe
+                    const vid = document.getElementById('birthdayVideo');
+                    vid.play().catch(() => {});
+                }, 450);
+            } else {
+                // Código incorrecto -> sacudida
+                errorMsg.classList.remove('opacity-0');
+                lockCard.classList.remove('animate-shake');
+                void lockCard.offsetWidth; // Reiniciar animación CSS
+                lockCard.classList.add('animate-shake');
+                playChime(['D4', 'C#4']);
+            }
+        });
+
+        /**
+         * =========================================================
+         * PANTALLA 2: REPRODUCTOR DE VIDEO
+         * =========================================================
+         */
+        const birthdayVideo = document.getElementById('birthdayVideo');
+        const videoFallback = document.getElementById('videoFallback');
+        const localVideoInput = document.getElementById('localVideoInput');
+        const localVideoAltInput = document.getElementById('localVideoAltInput');
+        const skipVideoBtn = document.getElementById('skipVideoBtn');
+        const backToVideoBtn = document.getElementById('backToVideoBtn');
+
+        // Detectar si video.mp4 no existe para mostrar el aviso de respaldo
+        const videoSource = birthdayVideo.querySelector('source');
+        videoSource.addEventListener('error', () => {
+            videoFallback.classList.remove('hidden');
+        });
+        birthdayVideo.addEventListener('error', () => {
+            videoFallback.classList.remove('hidden');
+        });
+
+        // Permitir cargar un video local desde el dispositivo para probar
+        function handleLocalVideo(file) {
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            birthdayVideo.src = url;
+            videoFallback.classList.add('hidden');
+            birthdayVideo.load();
+            birthdayVideo.play().catch(() => {});
+        }
+
+        localVideoInput.addEventListener('change', (e) => handleLocalVideo(e.target.files[0]));
+        localVideoAltInput.addEventListener('change', (e) => handleLocalVideo(e.target.files[0]));
+
+        // Ir a las 2 opciones cuando termine el video
+        function goToOptions() {
+            birthdayVideo.pause();
+            showScreen(optionsScreen);
+            playChime(['F5', 'A5', 'C6', 'E6']);
+            spawnConfettiBurst(80);
+        }
+
+        birthdayVideo.addEventListener('ended', goToOptions);
+        skipVideoBtn.addEventListener('click', goToOptions);
+
+        backToVideoBtn.addEventListener('click', () => {
+            showScreen(videoScreen);
+            birthdayVideo.currentTime = 0;
+            birthdayVideo.play().catch(() => {});
+        });
+
+        /**
+         * =========================================================
+         * PANTALLA 3: MODALES (CARTA Y TU REGALO)
+         * =========================================================
+         */
+        const letterModal = document.getElementById('letterModal');
+        const giftModal = document.getElementById('giftModal');
+        const openLetterBtn = document.getElementById('openLetterBtn');
+        const openGiftBtn = document.getElementById('openGiftBtn');
+        const moreConfettiBtn = document.getElementById('moreConfettiBtn');
+
+        openLetterBtn.addEventListener('click', () => {
+            letterModal.classList.add('open');
+            playChime(['C5', 'E5', 'G5']);
+        });
+
+        openGiftBtn.addEventListener('click', () => {
+            giftModal.classList.add('open');
+            playChime(['G5', 'B5', 'D6']);
+            spawnConfettiBurst(70);
+            // Inicializar el rasca y gana una vez que el modal es visible
+            setTimeout(() => initScratchCard(false), 120);
+        });
+
+        moreConfettiBtn.addEventListener('click', () => {
+            spawnConfettiBurst(90);
+            spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.4, 24);
+        });
+
+        // Cerrar modales
+        document.querySelectorAll('.close-modal').forEach(btn => {
+            btn.addEventListener('click', () => {
+                letterModal.classList.remove('open');
+                giftModal.classList.remove('open');
+            });
+        });
+
+        // Cerrar al hacer clic fuera del cuadro del modal
+        [letterModal, giftModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) modal.classList.remove('open');
+            });
+        });
+
+        /**
+         * =========================================================
+         * LÓGICA DEL RASCA Y GANA (MODAL DE REGALO)
+         * =========================================================
+         */
+        const scratchCanvas = document.getElementById('scratchCanvas');
+        const scratchCtx = scratchCanvas.getContext('2d');
+        const resetScratchBtn = document.getElementById('resetScratchBtn');
+        const revealScratchBtn = document.getElementById('revealScratchBtn');
+        const localGiftImgInput = document.getElementById('localGiftImgInput');
+        const giftNecklaceImg = document.getElementById('giftNecklaceImg');
+
+        let isScratching = false;
+        let isGiftRevealed = false;
+        let scratchInitialized = false;
+
+        function initScratchCard(forceReset = false) {
+            if (scratchInitialized && !forceReset) return;
+
+            const rect = scratchCanvas.getBoundingClientRect();
+            const size = rect.width > 0 ? Math.round(rect.width) : 320;
+            scratchCanvas.width = size;
+            scratchCanvas.height = size;
+            scratchCanvas.style.opacity = '1';
+            scratchCanvas.style.pointerEvents = 'auto';
+            isGiftRevealed = false;
+            scratchInitialized = true;
+
+            // Fondo degradado lila/plateado
+            scratchCtx.globalCompositeOperation = 'source-over';
+            const grad = scratchCtx.createLinearGradient(0, 0, size, size);
+            grad.addColorStop(0, '#e9d5ff');
+            grad.addColorStop(0.35, '#d1d5db');
+            grad.addColorStop(0.7, '#d8b4fe');
+            grad.addColorStop(1, '#f3f4f6');
+            scratchCtx.fillStyle = grad;
+            scratchCtx.fillRect(0, 0, size, size);
+
+            // Brillos suaves sobre la capa
+            for (let i = 0; i < 45; i++) {
+                const sx = Math.random() * size;
+                const sy = Math.random() * size;
+                const sr = Math.random() * 2.5 + 0.8;
+                scratchCtx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.75 + 0.25})`;
+                scratchCtx.beginPath();
+                scratchCtx.arc(sx, sy, sr, 0, Math.PI * 2);
+                scratchCtx.fill();
+            }
+
+            // Texto centrado "✨ Rasca aquí para ver tu regalo ✨"
+            scratchCtx.fillStyle = '#4c1d95';
+            scratchCtx.font = `bold ${Math.max(14, Math.round(size * 0.055))}px Quicksand, sans-serif`;
+            scratchCtx.textAlign = 'center';
+            scratchCtx.textBaseline = 'middle';
+            scratchCtx.fillText('✨ Rasca aquí para ver tu regalo ✨', size / 2, size / 2);
+        }
+
+        function getScratchPos(e) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const scaleX = scratchCanvas.width / rect.width;
+            const scaleY = scratchCanvas.height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        function scratchAt(e) {
+            if (!isScratching || isGiftRevealed) return;
+            e.preventDefault();
+            const pos = getScratchPos(e);
+            scratchCtx.globalCompositeOperation = 'destination-out';
+            scratchCtx.beginPath();
+            scratchCtx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
+            scratchCtx.fill();
+        }
+
+        function checkScratchPercentage() {
+            if (isGiftRevealed) return;
+            const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let transparentPixels = 0;
+            const totalPixels = imgData.length / 4;
+            for (let i = 3; i < imgData.length; i += 16) {
+                if (imgData[i] < 128) transparentPixels++;
+            }
+            const percent = (transparentPixels / (totalPixels / 4)) * 100;
+            if (percent > 50) {
+                revealEntireGift();
+            }
+        }
+
+        function revealEntireGift() {
+            if (isGiftRevealed) return;
+            isGiftRevealed = true;
+            scratchCanvas.style.opacity = '0';
+            scratchCanvas.style.pointerEvents = 'none';
+            playChime(['E5', 'G#5', 'B5', 'E6']);
+            spawnConfettiBurst(85);
+            spawnHeartBurst(window.innerWidth / 2, window.innerHeight * 0.45, 24);
+        }
+
+        // Eventos Mouse
+        scratchCanvas.addEventListener('mousedown', (e) => {
+            isScratching = true;
+            scratchAt(e);
+        });
+        window.addEventListener('mousemove', scratchAt);
+        window.addEventListener('mouseup', () => {
+            if (isScratching) {
+                isScratching = false;
+                checkScratchPercentage();
+            }
+        });
+
+        // Eventos Touch (celular)
+        scratchCanvas.addEventListener('touchstart', (e) => {
+            isScratching = true;
+            scratchAt(e);
+        }, { passive: false });
+        scratchCanvas.addEventListener('touchmove', scratchAt, { passive: false });
+        scratchCanvas.addEventListener('touchend', () => {
+            if (isScratching) {
+                isScratching = false;
+                checkScratchPercentage();
+            }
+        });
+
+        // Botones del rasca y gana
+        resetScratchBtn.addEventListener('click', () => initScratchCard(true));
+        revealScratchBtn.addEventListener('click', revealEntireGift);
+
+        // Cargar imagen local del collar si se desea
+        localGiftImgInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            giftNecklaceImg.src = URL.createObjectURL(file);
+        });
+
+        /**
+         * =========================================================
+         * CANVAS: PARTÍCULAS LILAS, CORAZONES Y CONFETI
+         * =========================================================
+         */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let ambientParticles = [];
+        let confetti = [];
+        let burstHearts = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initAmbient();
+        }
+
+        function initAmbient() {
+            ambientParticles = [];
+            const count = Math.min(Math.floor(canvas.width / 22), 45);
+            const colors = ['#ffffff', '#c084fc', '#e879f9', '#d8b4fe', '#f0abfc'];
+            for (let i = 0; i < count; i++) {
+                ambientParticles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    size: Math.random() * 6 + 3,
+                    vy: -(Math.random() * 0.55 + 0.2),
+                    vx: (Math.random() - 0.5) * 0.35,
+                    alpha: Math.random() * 0.55 + 0.2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    type: Math.random() > 0.5 ? 'heart' : 'sparkle',
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function spawnConfettiBurst(count = 70) {
+            const colors = ['#a855f7', '#d946ef', '#f0abfc', '#fde68a', '#ffffff', '#c084fc'];
+            for (let i = 0; i < count; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: -Math.random() * 180 - 20,
+                    vx: (Math.random() - 0.5) * 3,
+                    vy: Math.random() * 3.5 + 2,
+                    w: Math.random() * 9 + 5,
+                    h: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.16,
+                    alpha: 1
+                });
+            }
+        }
+
+        function spawnHeartBurst(cx, cy, count = 25) {
+            const colors = ['#a855f7', '#ec4899', '#d946ef', '#c084fc', '#ffffff'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.5 + 1.5;
+                burstHearts.push({
+                    x: cx,
+                    y: cy,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1,
+                    size: Math.random() * 11 + 7,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1,
+                    decay: Math.random() * 0.015 + 0.01
+                });
+            }
+        }
+
+        function drawHeart(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            const top = size * 0.3;
+            ctx.moveTo(0, top);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, top);
+            ctx.bezierCurveTo(-size / 2, (size + top) / 2, 0, (size + top) / 1.15, 0, size);
+            ctx.bezierCurveTo(0, (size + top) / 1.15, size / 2, (size + top) / 2, size / 2, top);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, top);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawSparkle(x, y, size, color, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            for (let i = 0; i < 4; i++) {
+                const angle = (i * Math.PI) / 2;
+                ctx.lineTo(Math.cos(angle) * size, Math.sin(angle) * size);
+                ctx.lineTo(Math.cos(angle + Math.PI / 4) * (size * 0.3), Math.sin(angle + Math.PI / 4) * (size * 0.3));
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animate(timestamp) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. Partículas ambientales flotando
+            ambientParticles.forEach(p => {
+                p.y += p.vy;
+                p.x += p.vx + Math.sin(timestamp * 0.001 + p.phase) * 0.25;
+                if (p.y < -20) {
+                    p.y = canvas.height + 20;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.type === 'heart') {
+                    drawHeart(p.x, p.y, p.size * 1.4, p.color, p.alpha);
+                } else {
+                    drawSparkle(p.x, p.y, p.size, p.color, p.alpha);
+                }
+            });
+
+            // 2. Corazones de explosión
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                const h = burstHearts[i];
+                h.x += h.vx;
+                h.y += h.vy;
+                h.vy += 0.05;
+                h.life -= h.decay;
+                if (h.life <= 0) {
+                    burstHearts.splice(i, 1);
+                    continue;
+                }
+                drawHeart(h.x, h.y, h.size, h.color, h.life);
+            }
+
+            // 3. Confeti
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx + Math.sin(timestamp * 0.004 + i) * 0.4;
+                c.y += c.vy;
+                c.rotation += c.vRot;
+                if (c.y > canvas.height + 30) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.translate(c.x, c.y);
+                ctx.rotate(c.rotation);
+                ctx.fillStyle = c.color;
+                ctx.globalAlpha = c.alpha;
+                ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                ctx.restore();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            requestAnimationFrame(animate);
+        };
+    </script>
+</body>
+</html>
